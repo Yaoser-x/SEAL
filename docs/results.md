@@ -9,7 +9,7 @@ Run `python scripts/reproduce.py` at the project root. This takes the archived s
 1. Within each physical group and seed, average sequence AP by scored frame count.
 2. Give physical groups and seeds equal weight within each dataset.
 3. Select the best of 25 alternatives separately for each dataset. Retain that alternative in all paired draws.
-4. Average differences equally across datasets. For the road subset, use V2X-Real, V2V4Real and V2X-Seq-SPD.
+4. Average differences equally across datasets: three simulated datasets (OPV2V, V2XSet, V2X-Sim 2.0), all four recorded road datasets (CooperScene, V2X-Real, V2V4Real, V2X-Seq-SPD), and the three unfitted road datasets (V2X-Real, V2V4Real, V2X-Seq-SPD).
 5. Apply 10,000 joint draws using shared exponential weights for physical groups and sequence blocks, and multinomial weights for fault seeds. Take the 2.5th and 97.5th percentiles.
 
 ## Selection and ranking

@@ -57,15 +57,25 @@ def main():
     scores = paired_scores(pd.read_csv(ROOT / "results/scores.csv"))
     assert len(scores) == 7
     for title, names, expected in [
-        ("All", sorted(scores), [4.13, 2.87, 5.37]),
-        ("Road", ["V2V4Real", "V2X-Real", "V2X-Seq-SPD"], [1.62, 0.55, 2.82]),
+        ("All (7)", sorted(scores), [4.13, 2.87, 5.37]),
+        ("Simulated (3)", ["OPV2V", "V2X-Sim 2.0", "V2XSet"], [5.84, 3.33, 8.03]),
+        (
+            "Recorded road (4)",
+            ["CooperScene", "V2V4Real", "V2X-Real", "V2X-Seq-SPD"],
+            [2.86, 1.69, 4.12],
+        ),
+        (
+            "Unfitted road (3)",
+            ["V2V4Real", "V2X-Real", "V2X-Seq-SPD"],
+            [1.62, 0.55, 2.82],
+        ),
     ]:
         a, b = np.mean([scores[k] for k in names], axis=0).T
         delta = a - b
         lo, hi = np.quantile(delta[1:], [0.025, 0.975])
         np.testing.assert_allclose([delta[0], lo, hi], expected, rtol=0, atol=0.005)
         print(
-            f"{title:16} {a[0]:6.2f}  {b[0]:6.2f}  +{delta[0]:.2f} pp [{lo:.2f}, {hi:.2f}]"
+            f"{title:18} {a[0]:6.2f}  {b[0]:6.2f}  +{delta[0]:.2f} pp [{lo:.2f}, {hi:.2f}]"
         )
     x = pd.read_csv(ROOT / "results/core_effects.csv")
     x = x[

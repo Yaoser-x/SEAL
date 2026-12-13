@@ -31,7 +31,9 @@ The first command recomputes the main comparison from per-sequence scores. The s
 | Mixed, three held-out fault realizations | SEAL | Best of 25 per dataset | Gain in percentage points with 95% interval |
 |---|---:|---:|---:|
 | Seven datasets | 53.29 | 49.16 | +4.13 [2.87, 5.37] |
-| Three road datasets | 43.40 | 41.78 | +1.62 [0.55, 2.82] |
+| Three simulated datasets | 69.59 | 63.75 | +5.84 [3.33, 8.03] |
+| Four recorded road datasets | 41.07 | 38.21 | +2.86 [1.69, 4.12] |
+| Three unfitted road datasets | 43.40 | 41.78 | +1.62 [0.55, 2.82] |
 
 The metric is bird's-eye-view AP at 0.70 IoU in percent. The plot below shows the **separate eight-condition comparison** against 16 baselines. Each fault condition uses five realizations and Clean uses one replay.
 
