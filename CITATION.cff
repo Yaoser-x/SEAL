@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the SEAL receiver or analysis code."
+type: software
+title: "SEAL: Learning the Value of Remote Observations for Robust Cooperative 3D Vehicle Detection"
+authors:
+  - name: "SEAL contributors"
+version: "1.0.0"
+repository-code: "https://github.com/Yaoser-x/SEAL"
+license: Apache-2.0
